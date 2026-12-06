@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from app.routes import health
 
 app = FastAPI(
     title="PII Detection and Redaction API",
@@ -7,18 +8,12 @@ app = FastAPI(
     version="1.0.0"
 )
 
+app.include_router(health.router)
+
 
 @app.get("/")
 def home():
     return {
         "message": "Welcome to PII Detection and Redaction API",
         "status": "running"
-    }
-
-
-@app.get("/health")
-def health_check():
-    return {
-        "status": "healthy",
-        "service": "PII Detection and Redaction API"
     }
